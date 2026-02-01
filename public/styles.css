@@ -1,0 +1,391 @@
+/* ===============================
+   GENERAL
+=============================== */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   BARRA SUPERIOR
+=============================== */
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* ===============================
+   BOTÓN CERRAR SESIÓN
+=============================== */
+.cerrar-sesion {
+  background: #7e57c2;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.cerrar-sesion:hover {
+  background: #5e35b1;
+}
+
+/* ===============================
+   BOTÓN CONSULTAR DEUDAS 🍊
+=============================== */
+.btn-deudores {
+  background: linear-gradient(135deg, #ff9800, #fb8c00);
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(255,152,0,0.4);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-deudores:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 12px rgba(255,152,0,0.6);
+}
+
+/* ===============================
+   FORMULARIO
+=============================== */
+form {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+form input,
+form select,
+form button {
+  padding: 6px;
+  font-size: 14px;
+}
+
+form button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+form button:hover {
+  background: #1b5e20;
+}
+
+/* ===============================
+   TABLA
+=============================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #388e3c;
+  color: white;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+/* ===============================
+   BOTONES ACCIONES
+=============================== */
+td button {
+  border: none;
+  padding: 6px 10px;
+  margin: 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+td button:hover {
+  transform: scale(1.05);
+}
+
+td button:first-child {
+  background: #1976d2;
+  color: white;
+}
+
+td button:first-child:hover {
+  background: #0d47a1;
+}
+
+td button:last-child {
+  background: #d32f2f;
+  color: white;
+}
+
+td button:last-child:hover {
+  background: #b71c1c;
+}
+
+/* ===============================
+   NO PAGADO
+=============================== */
+.no-pagado {
+  background: #ffebee;
+  color: #b71c1c;
+  font-weight: bold;
+}
+
+/* ===============================
+   PANEL LATERAL DE DEUDORES 🍊
+=============================== */
+.panel-deudores {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 330px;
+  height: 100%;
+  background: linear-gradient(180deg, #fff3e0, #ffffff);
+  box-shadow: -3px 0 15px rgba(0,0,0,0.25);
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: deslizar 0.3s ease;
+}
+
+.panel-deudores h3 {
+  text-align: center;
+  color: #ef6c00;
+  margin-bottom: 15px;
+}
+
+.panel-bloque input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* ===============================
+   BOTONES PANEL DEUDORES
+=============================== */
+.btn-ver {
+  background: #fb8c00;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+}
+
+.btn-ver:hover {
+  background: #ef6c00;
+}
+
+.btn-pdf {
+  background: #ffb74d;
+  color: #4e342e;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+.btn-pdf:hover {
+  background: #ffa726;
+}
+
+.btn-cerrar-panel {
+  background: #d84315;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+.btn-cerrar-panel:hover {
+  background: #bf360c;
+}
+
+/* ===============================
+   TABLA DEUDORES
+=============================== */
+.tabla-deudores {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+.tabla-deudores th {
+  background: #ff9800;
+}
+
+.tabla-deudores td,
+.tabla-deudores th {
+  border: 1px solid #ddd;
+  padding: 6px;
+}
+
+.mensaje-deudores {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #2e7d32;
+  text-align: center;
+}
+
+/* ===============================
+   MODAL GENERAL
+=============================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 25px;
+  width: 350px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: aparecer 0.25s ease;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn-cancelar {
+  flex: 1;
+  background: #9575cd;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-cancelar:hover {
+  background: #7e57c2;
+}
+
+.btn-eliminar {
+  flex: 1;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-eliminar:hover {
+  background: #b71c1c;
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes deslizar {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ===============================
+   LOGIN
+=============================== */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f2f2f2;
+}
+
+.login-box {
+  background: white;
+  padding: 30px;
+  width: 320px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: #388e3c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
+.login-box button:hover {
+  background: #1b5e20;
+}
+
+#error {
+  color: red;
+  margin-top: 10px;
+}

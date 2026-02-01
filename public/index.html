@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Planilla Cervecería</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>🍺 Planilla de Control</h1>
+
+<!-- BARRA SUPERIOR -->
+<div class="barra-superior">
+  <button class="cerrar-sesion" onclick="cerrarSesion()">🔒 Cerrar sesión</button>
+  <button class="btn-deudores" onclick="abrirDeudores()">📋 Consultar deudas</button>
+</div>
+
+<!-- FORMULARIO -->
+<form id="formulario">
+  <input type="date" id="fecha" required>
+  <input type="text" id="cliente" placeholder="Cliente" required>
+  <input type="text" id="producto" placeholder="Producto" required>
+  <input type="number" id="cantidad" placeholder="Cantidad" required>
+  <input type="number" id="total" placeholder="Total Bs" required>
+
+  <select id="pagado">
+    <option value="SI">SI</option>
+    <option value="NO">NO</option>
+  </select>
+
+  <input type="text" id="observaciones" placeholder="Observaciones">
+  <button type="submit">Agregar</button>
+</form>
+
+<!-- PANEL DE DEUDORES -->
+<div id="panelDeudores" class="panel-deudores">
+  <h3>📋 Deudores por año</h3>
+
+  <input type="number" id="anioDeudores" placeholder="Ej: 2025" class="input-anio">
+  <button class="btn-ver" onclick="verDeudores()">Ver deudores</button>
+
+  <button id="btnPdf" class="btn-pdf" onclick="exportarPDF()" style="display:none;">
+    📄 Exportar PDF
+  </button>
+
+  <table id="tablaDeudores" style="display:none;">
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Monto</th>
+      </tr>
+    </thead>
+    <tbody id="listaDeudores"></tbody>
+  </table>
+
+  <p id="mensajeDeudores"></p>
+
+  <button class="btn-cerrar-panel" onclick="cerrarDeudores()">❌ Cerrar</button>
+</div>
+
+<!-- BUSCADOR -->
+<div style="margin-bottom:10px;">
+  <input
+    type="text"
+    id="buscador"
+    placeholder="🔍 Buscar cliente, producto o estado (SI / NO)"
+    style="width:100%; padding:8px; font-size:14px;"
+    onkeyup="filtrarTabla()"
+  >
+</div>
+
+<!-- TABLA PRINCIPAL -->
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Cliente</th>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Total Bs</th>
+      <th>Pagado</th>
+      <th>Observaciones</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody id="tabla"></tbody>
+</table>
+
+<!-- MODAL ELIMINAR -->
+<div id="modalEliminar" class="modal">
+  <div class="modal-contenido">
+    <h2>⚠️ Confirmar eliminación</h2>
+    <p>¿Estás seguro de eliminar este registro?</p>
+    <div class="modal-botones">
+      <button class="btn-cancelar" onclick="cancelarEliminar()">Cancelar</button>
+      <button class="btn-eliminar" onclick="confirmarEliminarDefinitivo()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+  fetch("/api/registros").then(res => {
+    if (res.status === 401) window.location.href = "/login.html";
+  });
+
+  function cerrarSesion() {
+    window.location.href = "/logout";
+  }
+
+  function abrirDeudores() {
+    document.getElementById("panelDeudores").style.display = "block";
+  }
+
+  function cerrarDeudores() {
+    document.getElementById("panelDeudores").style.display = "none";
+  }
+
+  async function verDeudores() {
+    const anio = document.getElementById("anioDeudores").value;
+    if (!anio) return alert("Ingresa un año");
+
+    const res = await fetch(`/api/deudores/${anio}`);
+    const datos = await res.json();
+
+    const tabla = document.getElementById("tablaDeudores");
+    const cuerpo = document.getElementById("listaDeudores");
+    const msg = document.getElementById("mensajeDeudores");
+    const btnPdf = document.getElementById("btnPdf");
+
+    cuerpo.innerHTML = "";
+
+    if (datos.length === 0) {
+      tabla.style.display = "none";
+      btnPdf.style.display = "none";
+      msg.innerText = "✔️ No existen deudores para este año.";
+      return;
+    }
+
+    datos.forEach(d => {
+      cuerpo.innerHTML += `
+        <tr>
+          <td>${d.cliente}</td>
+          <td>${d.total}</td>
+        </tr>
+      `;
+    });
+
+    msg.innerText = "";
+    tabla.style.display = "table";
+    btnPdf.style.display = "block";
+    btnPdf.dataset.anio = anio;
+  }
+
+  function exportarPDF() {
+    const anio = document.getElementById("btnPdf").dataset.anio;
+    window.open(`/api/deudores/pdf/${anio}`, "_blank");
+  }
+
+  function filtrarTabla() {
+    const texto = document.getElementById("buscador").value.toLowerCase();
+    const filas = document.querySelectorAll("#tabla tr");
+
+    filas.forEach(fila => {
+      const contenido = fila.innerText.toLowerCase();
+      fila.style.display = contenido.includes(texto) ? "" : "none";
+    });
+  }
+</script>
+
+</body>
+</html>
